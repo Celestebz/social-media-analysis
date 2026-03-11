@@ -109,6 +109,12 @@ def generate_reports():
     # Prioritize mixed voices in the top 9, fill remaining
     seen = {id(v) for v in mixed_voices}
     final_pitch_voices = mixed_voices + [v for v in buying_intent_voices if id(v) not in seen]
+    
+    seen_ids = {id(v) for v in final_pitch_voices}
+    for v in good_voices:
+        if id(v) not in seen_ids:
+            final_pitch_voices.append(v)
+            seen_ids.add(id(v))
             
     generate_internal_report_zh(cwd, platforms, total_views, total_likes, total_comments, good_voices)
     generate_distributor_pitch_en(cwd, platforms, total_views, total_likes, total_comments, final_pitch_voices)
@@ -359,6 +365,8 @@ def generate_internal_report_zh(cwd, platforms, total_views, total_likes, total_
 
 def generate_distributor_pitch_en(cwd, platforms, total_views, total_likes, total_comments, buying_intent_voices):
     img_fb_reel_detail = get_base64_image(r"C:\Users\USER\.gemini\antigravity\brain\e1301f81-1bf7-42f4-b457-19be57937608\fb_reel_940951925272379_1773125729283.png")
+    img_cover_logo = get_base64_image(r"C:\Users\USER\.gemini\antigravity\brain\a486ddad-e23f-4799-9459-86e438aa9cec\media__1773217386666.png")
+    img_cover_guitars = get_base64_image(r"C:\Users\USER\.gemini\antigravity\brain\a486ddad-e23f-4799-9459-86e438aa9cec\media__1773217343319.jpg")
     
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -391,7 +399,7 @@ def generate_distributor_pitch_en(cwd, platforms, total_views, total_likes, tota
 
         .visual-proof-box {{ display: flex; gap: 30px; align-items: stretch; margin-top: 10px; height: 130mm; }}
         .visual-proof-box img {{ width: 50%; border-radius: 15px; border: 1px solid #333; object-fit: contain; }}
-        .visual-text {{ width: 50%; padding: 50px; background: #0c0c0c; border-radius: 15px; border: 1px solid #222; display: flex; flex-direction: column; justify-content: center; }}
+        .visual-text {{ width: 50%; padding: 40px; background: #0c0c0c; border-radius: 15px; border: 1px solid #222; display: flex; flex-direction: column; justify-content: center; }}
 
         .card-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }}
         .card {{ background: var(--surface); padding: 15px 20px; border-radius: 10px; border: 1px solid #222; min-height: 110px; display: flex; flex-direction: column; justify-content: space-between; }}
@@ -404,11 +412,24 @@ def generate_distributor_pitch_en(cwd, platforms, total_views, total_likes, tota
 </head>
 <body>
     <div class="wrapper">
+        <section class="page" style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 25mm 25mm;">
+            <div style="text-align: center;">
+                <img src="{img_cover_logo}" style="height: 55px; object-fit: contain; margin-bottom: 35px;">
+                <h1 style="font-family: 'Outfit', sans-serif; font-size: 3.8em; font-weight: 800; margin: 0; line-height: 1.1; letter-spacing: -1px;">MHL100 HEADLESS GUITAR SERIES</h1>
+                <div style="font-size: 1.6em; color: var(--text-muted); margin-top: 15px; letter-spacing: 4px; font-weight: 600;">GLOBAL MARKET <span style="color: var(--primary);">DEMAND</span></div>
+            </div>
+            
+            <div style="width: 100%; height: 95mm; text-align: center; margin-top: 15px; margin-bottom: 15px; display: flex; justify-content: center; align-items: center;">
+                <img src="{img_cover_guitars}" style="max-width: 95%; max-height: 100%; object-fit: contain;">
+            </div>
+
+        </section>
+
         <section class="page">
             <div class="hero-layout">
                 <div>
                     <div class="badge-market">Market Feedback</div>
-                    <h1>MHL100 IS GENERATING PULL.</h1>
+                    <h1>MOOER MHL100 IS GENERATING PULL</h1>
                     <p style="color: var(--text-muted); font-size: 1.25em; margin-top: 25px; line-height: 1.6;">
                         Real comments from real customers — asking for prices, tagging local stores, and looking for stock. Here's what the data says.
                     </p>
@@ -427,15 +448,15 @@ def generate_distributor_pitch_en(cwd, platforms, total_views, total_likes, tota
         </section>
 
         <section class="page">
-            <h2 style="font-family:'Outfit'; font-size:2.2em; margin:0 0 25px 0;">02 Direct Demand Proof</h2>
+            <h2 style="font-family:'Outfit'; font-size:2.2em; margin:0 0 25px 0;">Direct Demand Proof</h2>
             <div class="visual-proof-box">
                 <img src="{img_fb_reel_detail}">
                 <div class="visual-text">
-                    <h3 style="color:var(--primary); font-size:2.4em; margin-top:0;">They're Already Looking For It.</h3>
-                    <p style="font-size: 1.5em; line-height: 1.7; color: #eee;">
+                    <h3 style="color:var(--primary); font-size:2.1em; margin-top:0; margin-bottom:15px; line-height: 1.2;">They're Already Looking For It.</h3>
+                    <p style="font-size: 1.3em; line-height: 1.6; color: #eee; margin-top:0; margin-bottom:0;">
                         Customers are tagging local stores and asking where to buy in their region. This kind of organic demand is the clearest sign of sell-through potential.
                     </p>
-                    <div style="margin-top: 40px; border-left: 6px solid var(--green); padding-left: 25px; color: var(--green); font-weight: 800; font-size: 1.4em;">
+                    <div style="margin-top: 30px; border-left: 5px solid var(--green); padding-left: 20px; color: var(--green); font-weight: 800; font-size: 1.3em; line-height: 1.4;">
                         The interest is there. The question is availability.
                     </div>
                 </div>
@@ -458,14 +479,32 @@ def generate_distributor_pitch_en(cwd, platforms, total_views, total_likes, tota
 """
     html += f"""
             </div>
-            <footer>Page 03 - Evidence Catalog</footer>
+            <footer>Page 03 - Evidence Catalog (1/2)</footer>
+        </section>
+
+        <section class="page">
+            <h2 style="font-family:'Outfit'; font-size:1.9em; margin:0 0 12px 0; border-left: 6px solid var(--primary); padding-left: 20px;">More Market Signals</h2>
+            <div class="card-grid">
+                """
+    for voice in buying_intent_voices[9:18]:
+        html += f"""
+                <div class="card">
+                    <p style="font-style:italic; line-height:1.4; font-size:0.9em; margin:0 0 10px 0;">"{voice['text']}"</p>
+                    <div style="display:flex; justify-content:space-between; font-size:0.75em; font-weight:bold; color:#777;">
+                        <span>{voice['user']}</span><span style="color:var(--primary);">{voice['platform']}</span>
+                    </div>
+                </div>
+"""
+    html += f"""
+            </div>
+            <footer>Page 04 - Evidence Catalog (2/2)</footer>
         </section>
 
         <section class="page">
             <div class="cta-container">
                 <h2 style="font-family:'Outfit'; font-size:4.5em; margin:0 0 20px 0;">GET AHEAD OF DEMAND.</h2>
                 <p style="font-size:1.4em; color:var(--text-muted); margin-bottom: 50px;">Early data shows strong buying intent. Position your sales channels to capture this wave from day one.</p>
-                <a href="mailto:sales@mooer.com" class="cta-button">Talk To Our Team</a>
+                <a href="mailto:sales@mooeraudio.com" class="cta-button">Talk To Our Team</a>
                 <div style="margin-top: 50px; color:#555; font-size:1em;">MOOER Global Sales Team</div>
             </div>
             <footer>Final Page - Strategic Distribution Plan</footer>
